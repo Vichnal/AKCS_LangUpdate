@@ -32,11 +32,6 @@ namespace AKCS_LangUpdate.DataContext
     partial void OnCreated();
     #endregion
 		
-		public DataClasses1DataContext() : 
-				base(global::AKCS_LangUpdate.Properties.Settings.Default.AKCSDBV10ConnectionString, mappingSource)
-		{
-			OnCreated();
-		}
 		
 		public DataClasses1DataContext(string connection) : 
 				base(connection, mappingSource)

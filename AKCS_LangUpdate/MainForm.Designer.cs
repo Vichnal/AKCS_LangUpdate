@@ -115,12 +115,8 @@
             // 
             // listBox3
             // 
+            this.listBox3.Enabled = false;
             this.listBox3.FormattingEnabled = true;
-            this.listBox3.Items.AddRange(new object[] {
-            "HU",
-            "DE",
-            "CZ",
-            "NL"});
             this.listBox3.Location = new System.Drawing.Point(170, 17);
             this.listBox3.Name = "listBox3";
             this.listBox3.Size = new System.Drawing.Size(71, 277);

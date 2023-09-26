@@ -22,16 +22,5 @@ namespace AKCS_LangUpdate.Properties {
                 return defaultInstance;
             }
         }
-        
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=(local)\\SQLEXPRESS;Initial Catalog=AKCSDBV10;User ID=sa;Connect Timeo" +
-            "ut=30;Encrypt=False;TrustServerCertificate=False")]
-        public string AKCSDBV10ConnectionString {
-            get {
-                return ((string)(this["AKCSDBV10ConnectionString"]));
-            }
-        }
     }
 }

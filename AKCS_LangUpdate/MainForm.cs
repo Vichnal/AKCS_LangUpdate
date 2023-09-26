@@ -14,13 +14,14 @@ namespace AKCS_LangUpdate
         public MainForm()
         {
             InitializeComponent();
-            listBox3.SelectedIndex = 0;
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
             try
             {
+                // Az alkalmazás indításakor töltse fel a listBox3 elemeket az adatbázis oszlopnevek alapján.
+                FillLanguagesFromDatabase();
                 // Call the stored procedure and get the list of results
                 List<P_TBL_STR_RESOURCE_GETALL_BYTYPEResult> LangList = DAL.P_TBL_STR_RESOURCE_GETALL_BYTYPE(null);
 
@@ -47,13 +48,11 @@ namespace AKCS_LangUpdate
             // Törölje a listBox2-ben lévő előző elemeket
             listBox2.Items.Clear();
 
-            // Ellenőrizze, hogy van-e kiválasztott elem a listBox1-ben
             if (listBox1.SelectedIndex != -1)
             {
                 // Az aktuálisan kiválasztott elem (azaz a RESID)
                 string selectedResId = listBox1.SelectedItem.ToString();
                 string selectedLang = listBox3.SelectedItem.ToString();
-
 
                 // Hívja meg a tárolt eljárást a kiválasztott RESID alapján
                 List<P_TBL_STR_RESOURCE_GETResult> records = CallStoredProcAndGetRecords(selectedResId);
@@ -69,8 +68,8 @@ namespace AKCS_LangUpdate
                         if (property != null)
                         {
                             var value = property.GetValue(record, null);
-                            listBox2.Items.Add(value.ToString());
-                            textBox1.Text = value.ToString();
+                            listBox2.Items.Add(value != null ? value.ToString() : "No Value");
+                            textBox1.Text = value != null ? value.ToString() : "No Value";
                         }
                         else
                         {
@@ -80,7 +79,8 @@ namespace AKCS_LangUpdate
                 }
                 else
                 {
-                    listBox2.Items.Add("Nincs találat a kiválasztott RESID-hez.");
+                    // Ha nincs eredmény, adjon hozzá egy üres sztringet a listBox2-hez
+                    listBox2.Items.Add("No Value");
                 }
             }
         }
@@ -110,8 +110,8 @@ namespace AKCS_LangUpdate
                         if (property != null)
                         {
                             var value = property.GetValue(record, null);
-                            listBox2.Items.Add(value.ToString());
-                            textBox1.Text = value.ToString();
+                            listBox2.Items.Add(value != null ? value.ToString() : "No Value");
+                            textBox1.Text = value != null ? value.ToString() : "No Value";
                         }
                         else
                         {
@@ -121,7 +121,8 @@ namespace AKCS_LangUpdate
                 }
                 else
                 {
-                    listBox2.Items.Add("Nincs találat a kiválasztott RESID-hez.");
+                    // Ha nincs eredmény, adjon hozzá egy üres sztringet a listBox2-hez
+                    listBox2.Items.Add("No Value");
                 }
             }
         }
@@ -164,7 +165,7 @@ namespace AKCS_LangUpdate
                 }
 
                 textBox2.Text = "";
-                textBox1.Text= newValue;
+                textBox1.Text = newValue;
                 MessageBox.Show("Adatok sikeresen mentve az adatbázisba.");
             }
             catch (Exception ex)
@@ -175,17 +176,70 @@ namespace AKCS_LangUpdate
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (listBox2.SelectedIndex != -1)
+            if (!string.IsNullOrEmpty(textBox2.Text)) // Ellenőrizze, hogy a textBox2 üres-e
             {
-                string selectedResId = listBox1.SelectedItem.ToString();
+                string selectedResId = listBox1.SelectedItem?.ToString();
                 string newValue = textBox2.Text;
-                string selectedLang = listBox3.SelectedItem.ToString();
+                string selectedLang = listBox3.SelectedItem?.ToString();
 
-                // Mentse el a változtatásokat az adatbázisba
-                SaveChangesToDatabase(selectedResId, newValue, selectedLang);
+                if (!string.IsNullOrEmpty(selectedResId) && !string.IsNullOrEmpty(selectedLang))
+                {
+                    // Mentse el a változtatásokat az adatbázisba
+                    SaveChangesToDatabase(selectedResId, newValue, selectedLang);
 
-                // Frissítse a listBox2 kijelölt elemét az új értékkel
-                listBox2.Items[listBox2.SelectedIndex] = newValue;
+                    // Frissítse a listBox2 kijelölt elemét az új értékkel
+                    if (listBox2.SelectedIndex != -1)
+                    {
+                        listBox2.Items[listBox2.SelectedIndex] = newValue;
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Kérjük, válasszon ki egy elemet és egy nyelvet, mielőtt elmentené a változtatásokat.");
+                }
+            }
+            else
+            {
+                MessageBox.Show("Az új érték nem lehet üres.");
+            }
+        }
+
+        private void FillLanguagesFromDatabase()
+        {
+            try
+            {
+                listBox3.Enabled = true;
+
+                // Hozzon létre egy SQL kapcsolatot adatai alapján.
+                using (SqlConnection connection = new SqlConnection(DAL.ConnectionString))
+                {
+                    connection.Open();
+
+                    // Hozzon létre egy SQL parancsot az oszlopok lekérdezéséhez, és szűrje ki a nem kívánt oszlopokat.
+                    string query = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'STR_RESOURCE' " +
+                                   "AND COLUMN_NAME NOT IN ('RESID', 'RESTYPE', 'CHK', 'SYNC_STAT')";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            // Törölje az előző listBox3 elemeket.
+                            listBox3.Items.Clear();
+
+                            // Vegye fel az oszlopneveket a listBox3-be.
+                            while (reader.Read())
+                            {
+                                string columnName = reader["COLUMN_NAME"].ToString();
+                                listBox3.Items.Add(columnName);
+                            }
+                        }
+                    }
+                    listBox3.SelectedIndex = 0;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Hiba történt a nyelvek betöltésekor: " + ex.Message);
             }
         }
     }
