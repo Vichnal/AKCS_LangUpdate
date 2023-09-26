@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="AKCSDBV10" Class="DataClasses1DataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=(local)\SQLEXPRESS;Initial Catalog=AKCSDBV10;Persist Security Info=True;User ID=sa" SettingsObjectName="AKCS_LangUpdate.Properties.Settings" SettingsPropertyName="AKCSDBV10ConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="dbo.P_TBL_STR_RESOURCE_GETALL_BYTYPE" Method="P_TBL_STR_RESOURCE_GETALL_BYTYPE">
+    <Parameter Name="type" Type="System.String" DbType="VarChar(10)" />
+    <ElementType Name="P_TBL_STR_RESOURCE_GETALL_BYTYPEResult">
+      <Column Name="RESID" Type="System.String" DbType="NVarChar(16) NOT NULL" CanBeNull="false" />
+      <Column Name="RESTYPE" Type="System.String" DbType="NVarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="EN" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="HU" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SV" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="PL" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DE" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="RU" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="RO" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="AR" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="IT" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="FR" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="ES" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="NL" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="FI" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TR" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SR" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="HR" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DK" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="CZ" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SL" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="AU" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="AT" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="BE" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="BA" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="BR" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="BG" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="EE" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="GR" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="IR" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="IE" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="IL" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="JP" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="KZ" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="KE" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="KW" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="LV" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="NO" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="PT" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SA" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="RS" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SG" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SK" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="CH" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TW" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="AE" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="CT" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SYNC_STAT" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CHK" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.P_TBL_STR_RESOURCE_GET" Method="P_TBL_STR_RESOURCE_GET">
+    <Parameter Name="resid" Type="System.String" DbType="NVarChar(32)" />
+    <Parameter Name="restype" Type="System.String" DbType="NVarChar(6)" />
+    <ElementType Name="P_TBL_STR_RESOURCE_GETResult">
+      <Column Name="RESID" Type="System.String" DbType="NVarChar(16) NOT NULL" CanBeNull="false" />
+      <Column Name="RESTYPE" Type="System.String" DbType="NVarChar(3) NOT NULL" CanBeNull="false" />
+      <Column Name="EN" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="HU" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SV" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="PL" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DE" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="RU" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="RO" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="AR" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="IT" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="FR" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="ES" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="NL" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="FI" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TR" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SR" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="HR" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="DK" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="CZ" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SL" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="AU" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="AT" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="BE" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="BA" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="BR" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="BG" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="EE" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="GR" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="IR" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="IE" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="IL" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="JP" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="KZ" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="KE" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="KW" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="LV" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="NO" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="PT" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SA" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="RS" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SG" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SK" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="CH" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="TW" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="AE" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="CT" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="SYNC_STAT" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CHK" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>
