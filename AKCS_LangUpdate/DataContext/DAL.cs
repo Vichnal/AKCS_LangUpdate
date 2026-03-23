@@ -13,7 +13,7 @@ namespace AKCS_LangUpdate.DataContext
         private const string EncryptionKey = "encryptionloxtop";
 
         public static string ConnectionString = DecryptConnectionString("6rnMbzZo8s2dsiDZxlxF6SsQqa01gx/XKm3Gs5dlZFXCJdRwIxS5oip3aavutaBsWucZC4/f0a1e/KqlXUqNA4ACL8U3nP41SDY14i5rAGI=", EncryptionKey);
-        // WEB OWNER GETALL
+
         public static List<P_TBL_STR_RESOURCE_GETALL_BYTYPEResult> P_TBL_STR_RESOURCE_GETALL_BYTYPE(string type)
         {
             using (DataClasses1DataContext DC = new DataClasses1DataContext(ConnectionString))

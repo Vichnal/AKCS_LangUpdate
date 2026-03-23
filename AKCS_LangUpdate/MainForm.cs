@@ -5,7 +5,6 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace AKCS_LangUpdate
 {
@@ -22,13 +21,13 @@ namespace AKCS_LangUpdate
             {
                 // Az alkalmazás indításakor töltse fel a listBox3 elemeket az adatbázis oszlopnevek alapján.
                 FillLanguagesFromDatabase();
-                // Call the stored procedure and get the list of results
+                // Tárolt eljárás meghívása és a kapott rekordok listába rakása
                 List<P_TBL_STR_RESOURCE_GETALL_BYTYPEResult> LangList = DAL.P_TBL_STR_RESOURCE_GETALL_BYTYPE(null);
 
-                // Clear the existing items in the ListBox
+                // A listbox elemeit töröljük
                 listBox1.Items.Clear();
 
-                // Populate the ListBox with the RESID values from the results
+                // ListBox feltöltése a LangList-ben található RESID értékekkel.
                 foreach (P_TBL_STR_RESOURCE_GETALL_BYTYPEResult langs in LangList)
                 {
                     listBox1.Items.Add(langs.RESID.ToString());
@@ -45,7 +44,7 @@ namespace AKCS_LangUpdate
 
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
-            // Törölje a listBox2-ben lévő előző elemeket
+            // Az előző listBox2-ben lévő elemeket töröljük
             listBox2.Items.Clear();
 
             if (listBox1.SelectedIndex != -1)
@@ -87,7 +86,7 @@ namespace AKCS_LangUpdate
 
         private void listBox3_SelectedIndexChanged(object sender, EventArgs e)
         {
-            // Törölje a listBox2-ben lévő előző elemeket
+            // Az előző listBox2-ben lévő elemeket töröljük
             listBox2.Items.Clear();
 
             if (listBox1.SelectedIndex != -1)
@@ -148,18 +147,14 @@ namespace AKCS_LangUpdate
         {
             try
             {
-                // Hozzon létre egy SQL kapcsolatot adatai alapján.
                 using (SqlConnection connection = new SqlConnection(DAL.ConnectionString))
                 {
                     connection.Open();
-
-                    // Hozzon létre egy SQL parancsot az adatok frissítéséhez.
                     string updateQuery = "UPDATE STR_RESOURCE SET " + selectedLang + " = @newValue WHERE RESID = @selectedResId";
                     using (SqlCommand command = new SqlCommand(updateQuery, connection))
                     {
                         command.Parameters.AddWithValue("@newValue", newValue);
                         command.Parameters.AddWithValue("@selectedResId", selectedResId);
-                        // Futtassa az SQL parancsot a frissítéshez.
                         command.ExecuteNonQuery();
                     }
                 }
@@ -209,13 +204,10 @@ namespace AKCS_LangUpdate
             try
             {
                 listBox3.Enabled = true;
-
-                // Hozzon létre egy SQL kapcsolatot adatai alapján.
                 using (SqlConnection connection = new SqlConnection(DAL.ConnectionString))
                 {
                     connection.Open();
 
-                    // Hozzon létre egy SQL parancsot az oszlopok lekérdezéséhez, és szűrje ki a nem kívánt oszlopokat.
                     string query = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'STR_RESOURCE' " +
                                    "AND COLUMN_NAME NOT IN ('RESID', 'RESTYPE', 'CHK', 'SYNC_STAT')";
 
